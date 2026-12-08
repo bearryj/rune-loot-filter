@@ -29,7 +29,8 @@ n = len(lines)
 stats = {"blocks": 0, "style_blocks": 0, "exempt": 0, "transformed": 0, "bg_zeroed": 0,
          "text_swapped": 0, "border_zeroed": 0, "no_bg_border": 0, "untouched_no_bg": 0, "icon_removed": 0,
          "meta_renamed": 0, "greeting_renamed": 0, "global_drops_hidden": 0, "bloodveld_head_shown": 0, "bow_string_name_fixed": 0,
-         "text_stretched": 0, "menu_stretched": 0, "rune_opaque": 0, "seed_show_exceptions": 0, "combo_rune_show_exceptions": 0}
+         "text_stretched": 0, "menu_stretched": 0, "rune_opaque": 0, "seed_show_exceptions": 0, "combo_rune_show_exceptions": 0,
+         "noted_stack_hide_rules": 0}
 
 field_pat = re.compile(r'^([ \t]*)(\w+)\s*=\s*"#([0-9a-fA-F]{8})"(\s*;.*)$')
 
@@ -289,12 +290,42 @@ def preserve_combo_rune_visibility(out):
     return out
 
 
+def preserve_small_noted_stack_hides(out):
+    """Hide noted bait, energy potions, and pure essence stacks below 50."""
+    rules = [
+        'rule (name:"Fishing bait" && noted:true && quantity:<50) {hidden = true;}',
+        'rule (name:"Energy potion*" && noted:true && quantity:<50) {hidden = true;}',
+        'rule (name:"Pure essence" && noted:true && quantity:<50) {hidden = true;}',
+    ]
+    if any(out.count(rule) > 1 for rule in rules):
+        raise ValueError("duplicate small noted-stack hide rule found")
+    meta_starts = [i for i, line in enumerate(out) if line.strip() == "meta {"]
+    if len(meta_starts) != 1:
+        raise ValueError(f"expected one meta block, found {len(meta_starts)}")
+    meta_end = next((i for i in range(meta_starts[0] + 1, len(out)) if out[i].strip() == "}"), None)
+    if meta_end is None:
+        raise ValueError("could not find end of meta block")
+
+    present = [rule for rule in rules if rule in out]
+    if present:
+        raise ValueError("small noted-stack rules already present in transformation input")
+    insert_at = meta_end + 1
+    if insert_at < len(out) and not out[insert_at].strip():
+        insert_at += 1
+        out[insert_at:insert_at] = rules + [""]
+    else:
+        out[insert_at:insert_at] = [""] + rules + [""]
+    stats["noted_stack_hide_rules"] = len(rules)
+    return out
+
+
 out = preserve_filter_brand(out)
 out = preserve_user_settings(out)
 out = preserve_bloodveld_head_show(out)
 out = preserve_item_name_corrections(out)
 out = preserve_seed_visibility(out)
 out = preserve_combo_rune_visibility(out)
+out = preserve_small_noted_stack_hides(out)
 
 open(DST, "w", encoding="utf-8", newline="\n").write("\n".join(out) + "\n")
 print("stats:", stats)

@@ -8,6 +8,10 @@ meta {
     description = "BearryJ's custom Ironman loot filter.";
 	}
 
+rule (name:"Fishing bait" && noted:true && quantity:<50) {hidden = true;}
+rule (name:"Energy potion*" && noted:true && quantity:<50) {hidden = true;}
+rule (name:"Pure essence" && noted:true && quantity:<50) {hidden = true;}
+
 /*@ define:module:greetings
 name: Welcome to BearryJ's Iron Filter
 description:
