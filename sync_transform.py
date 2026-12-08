@@ -1,4 +1,6 @@
-import re, sys
+import json
+import re
+import sys
 
 SRC = r"D:\Projects\Iron-Filter\Iron-Filter.rs2f"
 DST = r"D:\Projects\rune-loot-filter\.sync_new_custom.rs2f"
@@ -27,7 +29,7 @@ n = len(lines)
 stats = {"blocks": 0, "style_blocks": 0, "exempt": 0, "transformed": 0, "bg_zeroed": 0,
          "text_swapped": 0, "border_zeroed": 0, "no_bg_border": 0, "untouched_no_bg": 0, "icon_removed": 0,
          "meta_renamed": 0, "greeting_renamed": 0, "global_drops_hidden": 0, "bloodveld_head_shown": 0, "bow_string_name_fixed": 0,
-         "text_stretched": 0, "menu_stretched": 0, "rune_opaque": 0}
+         "text_stretched": 0, "menu_stretched": 0, "rune_opaque": 0, "seed_show_exceptions": 0}
 
 field_pat = re.compile(r'^([ \t]*)(\w+)\s*=\s*"#([0-9a-fA-F]{8})"(\s*;.*)$')
 
@@ -198,10 +200,57 @@ def preserve_item_name_corrections(out):
     print("WARNING: FLETCHING_D_NAMES item-name anchor not found; Bow string correction not applied")
     return out
 
+
+def preserve_seed_visibility(out):
+    """Show single Watermelon and Pineapple seed drops in the standard filter."""
+    names_prefix = "#define SEEDS_D_NAMES "
+    names_lines = [line for line in out if line.startswith(names_prefix)]
+    if len(names_lines) != 1:
+        raise ValueError(f"expected one SEEDS_D_NAMES definition, found {len(names_lines)}")
+    try:
+        seed_names = json.loads(names_lines[0].split(None, 2)[2])
+    except (IndexError, json.JSONDecodeError) as exc:
+        raise ValueError("could not parse SEEDS_D_NAMES") from exc
+    requested = {"Watermelon seed", "Pineapple seed"}
+    if not requested.issubset(set(seed_names)):
+        raise ValueError(f"requested seed missing from SEEDS_D_NAMES: {sorted(requested - set(seed_names))}")
+
+    # These seeds can also be suppressed by special wilderness-area lists.
+    wilderness_indices = [
+        i for i, line in enumerate(out)
+        if re.match(r"^#define\s+\S*WILDERNESS\S*_HIDE\b", line)
+        and any(f'"{item}"' in line for item in requested)
+    ]
+    for i in wilderness_indices:
+        updated = out[i]
+        for item in sorted(requested):
+            literal = f'"{item}"'
+            if literal not in updated:
+                continue
+            updated, count = re.subn(rf'{re.escape(literal)},\s*', "", updated, count=1)
+            if count != 1:
+                updated, count = re.subn(rf',\s*{re.escape(literal)}', "", updated, count=1)
+            if count != 1:
+                raise ValueError(f"could not remove {item} from wilderness hide list: {out[i].split()[1]}")
+        out[i] = updated
+
+    marker = "name:SEEDS_D_NAMES && quantity:<SEEDS_D_MIN_QUANT"
+    rule_indices = [i for i, line in enumerate(out) if marker in line]
+    if len(rule_indices) != 2:
+        raise ValueError(f"expected two SEEDS_D_MIN_QUANT hide rules, found {len(rule_indices)}")
+    for i in rule_indices:
+        missing = [f' && !name:"{item}"' for item in sorted(requested) if f'!name:"{item}"' not in out[i]]
+        if missing:
+            out[i] = out[i].replace(marker, marker + ''.join(missing), 1)
+    stats["seed_show_exceptions"] = len(wilderness_indices) + len(rule_indices)
+    return out
+
+
 out = preserve_filter_brand(out)
 out = preserve_user_settings(out)
 out = preserve_bloodveld_head_show(out)
 out = preserve_item_name_corrections(out)
+out = preserve_seed_visibility(out)
 
 open(DST, "w", encoding="utf-8", newline="\n").write("\n".join(out) + "\n")
 print("stats:", stats)

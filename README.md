@@ -8,6 +8,7 @@ Custom OSRS Ironman loot-filter presets maintained by BearryJ, derived from the 
 - Transparent borders
 - Tier-colored item text (readable without the highlight boxes)
 - BearryJ-branded filter names and welcome text
+- Single watermelon and pineapple seed drops are shown in the standard filter
 
 ## Files
 
