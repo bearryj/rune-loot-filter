@@ -8,7 +8,7 @@ Custom OSRS Ironman loot-filter presets maintained by BearryJ, derived from the 
 - Transparent borders
 - Tier-colored item text (readable without the highlight boxes)
 - BearryJ-branded filter names and welcome text
-- Single watermelon and pineapple seed drops plus combination runes are shown; noted fishing bait, energy potions, and pure essence stacks under 50 are hidden in the standard filter
+- Single watermelon, pineapple, and potato cactus seed drops plus combination runes are shown; noted fishing bait, energy potions, and pure essence stacks under 50 are hidden in the standard filter
 
 ## Files
 

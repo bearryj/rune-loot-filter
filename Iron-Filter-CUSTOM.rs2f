@@ -241,7 +241,7 @@ label: Hide Opulent Salvage
 type: stringlist
 group: Sailing
 */
-#define HIDE_OPULENT_SALVAGE ["Belladonna seed", "Poison ivy seed", "Cactus seed", "Potato cactus seed", "Silver ore", "Silver bar", "Tiara", "Jug of wine", "Spice", "Grey wolf fur", "Silk", "Nature talisman", "Rune javelin"]
+#define HIDE_OPULENT_SALVAGE ["Belladonna seed", "Poison ivy seed", "Cactus seed", "Silver ore", "Silver bar", "Tiara", "Jug of wine", "Spice", "Grey wolf fur", "Silk", "Nature talisman", "Rune javelin"]
 
 apply (area:[3838,6432,0,3896,6465,3] && name:HIDE_OPULENT_SALVAGE) {hidden=true;}
 
@@ -1426,7 +1426,7 @@ label: Wilderness - Hide Items
 type: stringlist
 group: Ankou
 */
-#define ANKOU_WILDERNESS_HIDE ["Weapon poison", "Black knife", "Black robe", "Fried mushrooms", "Bass", "Grimy guam leaf", "Grimy marrentill", "Grimy tarromin", "Grimy harralander", "Limpwurt seed", "Strawberry seed", "Marrentill seed", "Jangerberry seed", "Tarromin seed", "Wildblood seed", "Harralander seed", "Whiteberry seed", "Mushroom spore", "Belladonna seed", "Poison ivy seed", "Cactus seed", "Potato cactus seed", "Uncut sapphire", "Uncut emerald", "Uncut ruby"]
+#define ANKOU_WILDERNESS_HIDE ["Weapon poison", "Black knife", "Black robe", "Fried mushrooms", "Bass", "Grimy guam leaf", "Grimy marrentill", "Grimy tarromin", "Grimy harralander", "Limpwurt seed", "Strawberry seed", "Marrentill seed", "Jangerberry seed", "Tarromin seed", "Wildblood seed", "Harralander seed", "Whiteberry seed", "Mushroom spore", "Belladonna seed", "Poison ivy seed", "Cactus seed", "Uncut sapphire", "Uncut emerald", "Uncut ruby"]
 
 rule (area:[2950,3724,0,3004,3780,0] && name:ANKOU_WILDERNESS_HIDE) {hidden = true;}
 
@@ -1455,7 +1455,7 @@ label: Wilderness Slayer Cave - Hide Items
 type: stringlist
 group: Ankou
 */
-#define ANKOU_WILDERNESS_CAVE_HIDE ["Grimy guam leaf", "Grimy marrentill", "Grimy tarromin", "Grimy harralander", "Limpwurt seed", "Strawberry seed", "Marrentill seed", "Jangerberry seed", "Tarromin seed", "Wildblood seed", "Harralander seed", "Whiteberry seed", "Mushroom spore", "Belladonna seed", "Poison ivy seed", "Cactus seed", "Potato cactus seed", "Uncut sapphire", "Uncut emerald", "Uncut ruby", "Dark fishing bait"]
+#define ANKOU_WILDERNESS_CAVE_HIDE ["Grimy guam leaf", "Grimy marrentill", "Grimy tarromin", "Grimy harralander", "Limpwurt seed", "Strawberry seed", "Marrentill seed", "Jangerberry seed", "Tarromin seed", "Wildblood seed", "Harralander seed", "Whiteberry seed", "Mushroom spore", "Belladonna seed", "Poison ivy seed", "Cactus seed", "Uncut sapphire", "Uncut emerald", "Uncut ruby", "Dark fishing bait"]
 
 rule (area:[3339,10060,0,3377,10093,0] && name:ANKOU_WILDERNESS_CAVE_HIDE) {hidden = true;}
 
@@ -2292,7 +2292,7 @@ type: stringlist
 group: Ice Giants
 */
 
-#define ICE_GIANTS_WILDERNESS_CAVE_HIDE ["Jug of wine", "Banana","Limpwurt seed", "Strawberry seed", "Marrentill seed", "Jangerberry seed", "Tarromin seed", "Wildblood seed", "Harralander seed", "Whiteberry seed", "Mushroom spore", "Belladonna seed", "Poison ivy seed", "Cactus seed", "Potato cactus seed", "Adamant kiteshield", "Adamant sq shield", "Rune dagger", "Adamant sword", "Adamant mace", "Mithril platelegs"]
+#define ICE_GIANTS_WILDERNESS_CAVE_HIDE ["Jug of wine", "Banana","Limpwurt seed", "Strawberry seed", "Marrentill seed", "Jangerberry seed", "Tarromin seed", "Wildblood seed", "Harralander seed", "Whiteberry seed", "Mushroom spore", "Belladonna seed", "Poison ivy seed", "Cactus seed", "Adamant kiteshield", "Adamant sq shield", "Rune dagger", "Adamant sword", "Adamant mace", "Mithril platelegs"]
 
 rule (area:[3329,10049,0,3356,10064,0] && name:ICE_GIANTS_WILDERNESS_CAVE_HIDE) {hidden = true;}
 
@@ -2354,7 +2354,7 @@ type: stringlist
 group: Ice Giants/Ice Warriors
 */
 
-#define ICE_GIANTS_WARRIORS_WILDERNESS_HIDE ["Jug of wine", "Banana", "Grimy guam leaf","Grimy marrentill","Grimy tarromin","Grimy harralander", "Limpwurt seed", "Strawberry seed", "Marrentill seed", "Jangerberry seed", "Tarromin seed", "Wildblood seed", "Harralander seed", "Whiteberry seed", "Mushroom spore", "Belladonna seed", "Poison ivy seed", "Cactus seed", "Potato cactus seed", "Uncut sapphire", "Uncut emerald", "Uncut ruby"]
+#define ICE_GIANTS_WARRIORS_WILDERNESS_HIDE ["Jug of wine", "Banana", "Grimy guam leaf","Grimy marrentill","Grimy tarromin","Grimy harralander", "Limpwurt seed", "Strawberry seed", "Marrentill seed", "Jangerberry seed", "Tarromin seed", "Wildblood seed", "Harralander seed", "Whiteberry seed", "Mushroom spore", "Belladonna seed", "Poison ivy seed", "Cactus seed", "Uncut sapphire", "Uncut emerald", "Uncut ruby"]
 
 rule (area:[2944,3853,0,2988,3943,0] && name:ICE_GIANTS_WARRIORS_WILDERNESS_HIDE) {hidden = true;}
 
@@ -3099,7 +3099,7 @@ type: stringlist
 group: Greater Nechryaels
 */
 
-#define NECHRYAEL_WILDERNESS_HIDE ["Adamant battleaxe", "Adamant Kiteshield", "Tuna", "lobster","Malicious ashes", "Grimy guam leaf","Grimy marrentill","Grimy tarromin","Grimy harralander", "Limpwurt seed", "Strawberry seed", "Marrentill seed", "Jangerberry seed", "Tarromin seed", "Wildblood seed", "Harralander seed", "Whiteberry seed", "Mushroom spore", "Belladonna seed", "Poison ivy seed", "Cactus seed", "Potato cactus seed","Uncut sapphire", "Uncut emerald", "Uncut ruby", "Fiendish ashes"]
+#define NECHRYAEL_WILDERNESS_HIDE ["Adamant battleaxe", "Adamant Kiteshield", "Tuna", "lobster","Malicious ashes", "Grimy guam leaf","Grimy marrentill","Grimy tarromin","Grimy harralander", "Limpwurt seed", "Strawberry seed", "Marrentill seed", "Jangerberry seed", "Tarromin seed", "Wildblood seed", "Harralander seed", "Whiteberry seed", "Mushroom spore", "Belladonna seed", "Poison ivy seed", "Cactus seed", "Uncut sapphire", "Uncut emerald", "Uncut ruby", "Fiendish ashes"]
 
 rule (area:[3329,10096,0,3344,10120,0] && name:NECHRYAEL_WILDERNESS_HIDE) {hidden = true;}
 
@@ -14274,8 +14274,8 @@ group: D Tier
 
 #define SEEDS_D_MIN_QUANT 10
 
-rule (name:SEEDS_D_NAMES && quantity:<SEEDS_D_MIN_QUANT && !name:"Pineapple seed" && !name:"Watermelon seed" && ((PERFECT_KILL_LISTS))))) {hideOverlay = true;}
-rule (name:SEEDS_D_NAMES && quantity:<SEEDS_D_MIN_QUANT && !name:"Pineapple seed" && !name:"Watermelon seed") {hidden = true;}
+rule (name:SEEDS_D_NAMES && quantity:<SEEDS_D_MIN_QUANT && !name:"Pineapple seed" && !name:"Potato cactus seed" && !name:"Watermelon seed" && ((PERFECT_KILL_LISTS))))) {hideOverlay = true;}
+rule (name:SEEDS_D_NAMES && quantity:<SEEDS_D_MIN_QUANT && !name:"Pineapple seed" && !name:"Potato cactus seed" && !name:"Watermelon seed") {hidden = true;}
 
 /*@ define:input:seeds
 label: C Quantity

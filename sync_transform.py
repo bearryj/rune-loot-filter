@@ -203,7 +203,7 @@ def preserve_item_name_corrections(out):
 
 
 def preserve_seed_visibility(out):
-    """Show single Watermelon and Pineapple seed drops in the standard filter."""
+    """Show single Watermelon, Pineapple, and Potato cactus seed drops."""
     names_prefix = "#define SEEDS_D_NAMES "
     names_lines = [line for line in out if line.startswith(names_prefix)]
     if len(names_lines) != 1:
@@ -212,17 +212,17 @@ def preserve_seed_visibility(out):
         seed_names = json.loads(names_lines[0].split(None, 2)[2])
     except (IndexError, json.JSONDecodeError) as exc:
         raise ValueError("could not parse SEEDS_D_NAMES") from exc
-    requested = {"Watermelon seed", "Pineapple seed"}
+    requested = {"Watermelon seed", "Pineapple seed", "Potato cactus seed"}
     if not requested.issubset(set(seed_names)):
         raise ValueError(f"requested seed missing from SEEDS_D_NAMES: {sorted(requested - set(seed_names))}")
 
-    # These seeds can also be suppressed by special wilderness-area lists.
-    wilderness_indices = [
+    # Remove these from area-specific hide lists, but preserve explicit user hide lists.
+    area_hide_indices = [
         i for i, line in enumerate(out)
-        if re.match(r"^#define\s+\S*WILDERNESS\S*_HIDE\b", line)
+        if re.match(r"^#define\s+(?:HIDE_(?!USER(?:\b|_))\S*|\S+_HIDE)\b", line)
         and any(f'"{item}"' in line for item in requested)
     ]
-    for i in wilderness_indices:
+    for i in area_hide_indices:
         updated = out[i]
         for item in sorted(requested):
             literal = f'"{item}"'
@@ -232,7 +232,7 @@ def preserve_seed_visibility(out):
             if count != 1:
                 updated, count = re.subn(rf',\s*{re.escape(literal)}', "", updated, count=1)
             if count != 1:
-                raise ValueError(f"could not remove {item} from wilderness hide list: {out[i].split()[1]}")
+                raise ValueError(f"could not remove {item} from area hide list: {out[i].split()[1]}")
         out[i] = updated
 
     marker = "name:SEEDS_D_NAMES && quantity:<SEEDS_D_MIN_QUANT"
@@ -243,7 +243,7 @@ def preserve_seed_visibility(out):
         missing = [f' && !name:"{item}"' for item in sorted(requested) if f'!name:"{item}"' not in out[i]]
         if missing:
             out[i] = out[i].replace(marker, marker + ''.join(missing), 1)
-    stats["seed_show_exceptions"] = len(wilderness_indices) + len(rule_indices)
+    stats["seed_show_exceptions"] = len(area_hide_indices) + len(rule_indices)
     return out
 
 
