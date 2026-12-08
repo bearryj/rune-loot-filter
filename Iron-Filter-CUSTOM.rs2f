@@ -18062,8 +18062,8 @@ group: E Tier
 
 #define RUNES_E_MIN_QUANT 50
 
-rule (name:RUNES_E_NAMES && quantity:<RUNES_E_MIN_QUANT && ((PERFECT_KILL_LISTS))))) {hideOverlay = true;}
-rule (name:RUNES_E_NAMES && quantity:<RUNES_E_MIN_QUANT) {hidden = true;}
+rule (name:RUNES_E_NAMES && quantity:<RUNES_E_MIN_QUANT && !name:"Dust rune" && !name:"Lava rune" && !name:"Mist rune" && !name:"Mud rune" && !name:"Smoke rune" && !name:"Steam rune" && ((PERFECT_KILL_LISTS))))) {hideOverlay = true;}
+rule (name:RUNES_E_NAMES && quantity:<RUNES_E_MIN_QUANT && !name:"Dust rune" && !name:"Lava rune" && !name:"Mist rune" && !name:"Mud rune" && !name:"Smoke rune" && !name:"Steam rune") {hidden = true;}
 
 /*@ define:input:runes
 label: D Quantity
