@@ -11,6 +11,15 @@ EXEMPT = {
     "COX_PLANKS","COX_GOLPAR","COX_BUCHU","COX_NOXIFER",
 }
 
+REQUESTED_HIDDEN_ITEMS = (
+    "jangerberries", "vampyre dust", "oyster", "sapphire bolts", "bucket", "bucket of water",
+    "stone scarab", "stone statuette", "stone seal", "pottery scarab", "pottery statuette",
+    "hardleather body", "iron arrow", "teak logs", "uncut sapphire", "adamant crossbow (u)",
+    "gold ring", "large hat", "potato", "onion", "empty sack", "cabbage", "tomato",
+    "sweetcorn", "raw beef", "basket", "fishing rod", "lobster pot", "bone bolts",
+    "iron kiteshield", "iron full helm",
+)
+
 # Custom: stretch the tier alpha ladder up so faint tiers stay readable.
 # Upstream tier alpha: ff(SS/S) cc(A) 99(B) 66(E); C faintness lives in bg alpha 33/44 + white text.
 # New:   ff(SS/S) e6(A 90%) cc(B 80%) b3(E 70%) 99(C 60%).
@@ -30,7 +39,7 @@ stats = {"blocks": 0, "style_blocks": 0, "exempt": 0, "transformed": 0, "bg_zero
          "text_swapped": 0, "border_zeroed": 0, "no_bg_border": 0, "untouched_no_bg": 0, "icon_removed": 0,
          "meta_renamed": 0, "greeting_renamed": 0, "global_drops_hidden": 0, "bloodveld_head_shown": 0, "bow_string_name_fixed": 0,
          "text_stretched": 0, "menu_stretched": 0, "rune_opaque": 0, "seed_show_exceptions": 0, "combo_rune_show_exceptions": 0,
-         "noted_stack_hide_rules": 0}
+         "noted_stack_hide_rules": 0, "requested_hidden_items_added": 0}
 
 field_pat = re.compile(r'^([ \t]*)(\w+)\s*=\s*"#([0-9a-fA-F]{8})"(\s*;.*)$')
 
@@ -177,6 +186,33 @@ def preserve_user_settings(out):
             return out
     return out
 
+
+def preserve_requested_hidden_items(out):
+    """Keep the requested clutter list in the filter's global HIDE_USER rule."""
+    indices = [i for i, line in enumerate(out) if line.startswith("#define HIDE_USER ")]
+    if len(indices) != 1:
+        raise ValueError(f"expected one HIDE_USER definition, found {len(indices)}")
+    i = indices[0]
+    match = re.match(r'^(\s*#define\s+HIDE_USER\s+)(\[.*\])(\s*)$', out[i])
+    if not match:
+        raise ValueError("could not parse HIDE_USER definition")
+    try:
+        existing = json.loads(match.group(2))
+    except json.JSONDecodeError as exc:
+        raise ValueError("could not parse HIDE_USER JSON list") from exc
+    if not isinstance(existing, list) or not all(isinstance(item, str) for item in existing):
+        raise ValueError("HIDE_USER must be a list of item names")
+    existing_folded = {item.casefold() for item in existing}
+    missing = [item for item in REQUESTED_HIDDEN_ITEMS if item.casefold() not in existing_folded]
+    if missing:
+        body = match.group(2)
+        interior = body[:-1].rstrip()
+        separator = ", " if existing else ""
+        added = ", ".join(json.dumps(item, ensure_ascii=False) for item in missing)
+        out[i] = match.group(1) + interior + separator + added + "]" + match.group(3)
+    stats["requested_hidden_items_added"] = len(missing)
+    return out
+
 def preserve_bloodveld_head_show(out):
     """Show the C-tier bloodveld head while preserving the C-tier style."""
     rule = 'rule (name:"Ensouled bloodveld head") {PRAYER_HEADS_C_STYLE}'
@@ -321,6 +357,7 @@ def preserve_small_noted_stack_hides(out):
 
 out = preserve_filter_brand(out)
 out = preserve_user_settings(out)
+out = preserve_requested_hidden_items(out)
 out = preserve_bloodveld_head_show(out)
 out = preserve_item_name_corrections(out)
 out = preserve_seed_visibility(out)
